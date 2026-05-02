@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tính Doanh Thu Hoà Vốn</title>
+    <!-- Sử dụng Tailwind CSS qua CDN để giữ nguyên 100% giao diện đẹp như bản React -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        /* CSS tuỳ chỉnh để ẩn mũi tên tăng giảm mặc định của ô nhập số */
+        input[type="number"]::-webkit-inner-spin-button,
+        input[type="number"]::-webkit-outer-spin-button {
+            -webkit-appearance: none;
+            margin: 0;
+        }
+        input[type="number"] {
+            -moz-appearance: textfield;
+        }
+    </style>
+</head>
+<body class="bg-gray-100 font-sans text-gray-900">
+
+<div class="min-h-screen py-8 px-4 sm:px-6 lg:px-8">
+    <div class="max-w-md mx-auto bg-white rounded-2xl shadow-xl overflow-hidden">
+        
+        <!-- Header -->
+        <div class="bg-blue-600 px-6 py-6 text-center">
+            <h1 class="text-2xl font-extrabold text-white flex justify-center items-center gap-2">
+                <!-- Icon Calculator -->
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-7 w-7" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <rect width="16" height="20" x="4" y="2" rx="2"></rect>
+                    <line x1="8" x2="16" y1="6" y2="6"></line>
+                    <line x1="16" x2="16" y1="14" y2="18"></line>
+                    <path d="M16 10h.01"></path><path d="M12 10h.01"></path><path d="M8 10h.01"></path><path d="M12 14h.01"></path><path d="M8 14h.01"></path><path d="M12 18h.01"></path><path d="M8 18h.01"></path>
+                </svg>
+                Tính Doanh Thu Hoà Vốn
+            </h1>
+            <p class="text-blue-100 mt-2 text-sm">Công cụ lập kế hoạch kinh doanh vận tải</p>
+        </div>
+
+        <div class="p-6">
+            <form onsubmit="event.preventDefault();">
+                
+                <!-- Input 1 -->
+                <div class="mb-4">
+                    <label class="block text-sm font-bold text-gray-700 mb-2">1. Tổng vốn đầu tư vay (VNĐ):</label>
+                    <div class="relative">
+                        <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
+                            <!-- Icon Dollar -->
+                            <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 text-gray-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" x2="12" y1="2" y2="22"></line><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"></path></svg>
+                        </div>
+                        <input type="number" id="loanAmount" value="700000000" class="pl-10 block w-full rounded-md border-gray-300 shadow-sm focus:border-blue-500 focus:ring-blue-500 sm:text-base border p-3 bg-gray-50 transition-colors duration-200 ease-in-out" placeholder="Ví dụ: 700000000">
+                    </div>
+                    <p class="mt-1 text-xs text-gray-500" id="hint-loanAmount"></p>
+                </div>
+
+                <div class="grid grid-cols-2 gap-4">
+                    <!-- Input 2 -->
+                    <div class="mb-4">
+                        <label class="block text-sm font-bold text-gray-700 mb-2">2. Lãi suất vay (%/năm):</label>
+                        <div class="relative">
+                            <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
+                                <!-- Icon Percent -->
+                                <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 text-gray-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="19" x2="5" y1="5" y2="19"></line><circle cx="6.5" cy="6.5" r="2.5"></circle><circle cx="17.5" cy="17.5" r="2.5"></circle></svg>
+                            </div>
+                            <input type="number" id="interestRate" value="10" class="pl-10 block w-full rounded-md border-gray-300 shadow-sm focus:border-blue-500 focus:ring-blue-500 sm:text-base border p-3 bg-gray-50 transition-colors duration-200 ease-in-out">
+                        </div>
+                        <p class="mt-1 text-xs text-gray-500">Ví dụ: 10</p>
+                    </div>
+
+                    <!-- Input 3 -->
+                    <div class="mb-4">
+                        <label class="block text-sm font-bold text-gray-700 mb-2">3. Số năm hoà vốn:</label>
+                        <div class="relative">
+                            <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
+                                <!-- Icon Calendar -->
+                                <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 text-gray-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="18" x="3" y="4" rx="2" ry="2"></rect><line x1="16" x2="16" y1="2" y2="6"></line><line x1="8" x2="8" y1="2" y2="6"></line><line x1="3" x2="21" y1="10" y2="10"></line></svg>
+                            </div>
+                            <input type="number" id="loanTermYears" value="3" class="pl-10 block w-full rounded-md border-gray-300 shadow-sm focus:border-blue-500 focus:ring-blue-500 sm:text-base border p-3 bg-gray-50 transition-colors duration-200 ease-in-out">
+                        </div>
+                        <p class="mt-1 text-xs text-gray-500">Ví dụ: 3</p>
+                    </div>
+                </div>
+
+                <!-- Input 4 -->
+                <div class="mb-4">
+                    <label class="block text-sm font-bold text-gray-700 mb-2">4. Lương mục tiêu cá nhân (VNĐ/tháng):</label>
+                    <div class="relative">
+                        <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
+                            <!-- Icon User -->
+                            <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 text-gray-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg>
+                        </div>
+                        <input type="number" id="targetSalary" value="15000000" class="pl-10 block w-full rounded-md border-gray-300 shadow-sm focus:border-blue-500 focus:ring-blue-500 sm:text-base border p-3 bg-gray-50 transition-colors duration-200 ease-in-out">
+                    </div>
+                    <p class="mt-1 text-xs text-gray-500" id="hint-targetSalary"></p>
+                </div>
+
+                <!-- Input 5 -->
+                <div class="mb-4">
+                    <label class="block text-sm font-bold text-gray-700 mb-2">5. Chi phí cố định hàng tháng (VNĐ):</label>
+                    <div class="relative">
+                        <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
+                            <!-- Icon TrendingUp -->
+                            <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 text-gray-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 7 13.5 15.5 8.5 10.5 2 17"></polyline><polyline points="16 7 22 7 22 13"></polyline></svg>
+                        </div>
+                        <input type="number" id="fixedCosts" value="4000000" class="pl-10 block w-full rounded-md border-gray-300 shadow-sm focus:border-blue-500 focus:ring-blue-500 sm:text-base border p-3 bg-gray-50 transition-colors duration-200 ease-in-out">
+                    </div>
+                    <p class="mt-1 text-xs text-gray-500" id="hint-fixedCosts"></p>
+                </div>
+
+                <!-- Input 6 -->
+                <div class="mb-4">
+                    <label class="block text-sm font-bold text-gray-700 mb-2">6. Tỉ lệ chi phí biến đổi (%):</label>
+                    <div class="relative">
+                        <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
+                            <!-- Icon Percent -->
+                            <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 text-gray-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="19" x2="5" y1="5" y2="19"></line><circle cx="6.5" cy="6.5" r="2.5"></circle><circle cx="17.5" cy="17.5" r="2.5"></circle></svg>
+                        </div>
+                        <input type="number" id="variableCostRatio" value="38" class="pl-10 block w-full rounded-md border-gray-300 shadow-sm focus:border-blue-500 focus:ring-blue-500 sm:text-base border p-3 bg-gray-50 transition-colors duration-200 ease-in-out">
+                    </div>
+                    <p class="mt-1 text-xs text-gray-500">Xăng dầu, BOT chiếm bao nhiêu % doanh thu (Thường 35-40%)</p>
+                </div>
+
+            </form>
+
+            <!-- Results Section -->
+            <div class="mt-8 bg-blue-50 rounded-xl p-5 border border-blue-100 shadow-inner">
+                <h2 class="text-lg font-bold text-blue-900 mb-4 border-b border-blue-200 pb-2">
+                    Kết Quả Yêu Cầu Hàng Tháng
+                </h2>
+                
+                <div class="space-y-3">
+                    <div class="flex justify-between items-center text-sm">
+                        <span class="text-gray-600">Trả ngân hàng (Gốc + Lãi):</span>
+                        <span class="font-semibold text-gray-800" id="res-monthlyEMI">0 ₫</span>
+                    </div>
+                    <div class="flex justify-between items-center text-sm">
+                        <span class="text-gray-600">Lương + Chi phí cố định:</span>
+                        <span class="font-semibold text-gray-800" id="res-totalMonthlyFixed">0 ₫</span>
+                    </div>
+                    
+                    <div class="my-2 border-t border-dashed border-blue-300"></div>
+                    
+                    <div class="flex justify-between items-center">
+                        <span class="font-bold text-gray-700">Tổng thu cần đạt (Tháng):</span>
+                        <span class="text-xl font-black text-blue-600" id="res-targetRevenue">0 ₫</span>
+                    </div>
+
+                    <div class="flex justify-between items-center bg-white p-2 rounded mt-2 shadow-sm">
+                        <span class="font-medium text-gray-600">Mục tiêu mỗi ngày (30 ngày):</span>
+                        <span class="text-lg font-bold text-green-600" id="res-dailyRevenue">0 ₫</span>
+                    </div>
+
+                    <!-- Warning Message -->
+                    <div id="warningMsg" class="hidden mt-3 p-2 bg-red-100 text-red-700 text-xs rounded border border-red-200">
+                        Cảnh báo: Tỉ lệ chi phí biến đổi không được lớn hơn hoặc bằng 100%. Vui lòng kiểm tra lại.
+                    </div>
+                </div>
+            </div>
+
+        </div>
+        
+        <!-- Footer info -->
+        <div class="bg-gray-50 p-4 text-xs text-gray-500 text-center border-t border-gray-200">
+            * Tính toán gốc lãi theo dư nợ ban đầu (EMI - trả đều hàng tháng) để đảm bảo dòng tiền ổn định.
+        </div>
+    </div>
+</div>
+
+<script>
+    // Hàm định dạng tiền tệ VNĐ
+    function formatCurrency(value) {
+        return new Intl.NumberFormat('vi-VN', {
+            style: 'currency',
+            currency: 'VND',
+            maximumFractionDigits: 0
+        }).format(value);
+    }
+
+    // Hàm tính toán và cập nhật giao diện
+    function calculate() {
+        // Lấy giá trị từ các ô input
+        const loanAmount = Number(document.getElementById('loanAmount').value) || 0;
+        const interestRate = Number(document.getElementById('interestRate').value) || 0;
+        const loanTermYears = Number(document.getElementById('loanTermYears').value) || 0;
+        const targetSalary = Number(document.getElementById('targetSalary').value) || 0;
+        const fixedCosts = Number(document.getElementById('fixedCosts').value) || 0;
+        const variableCostRatio = Number(document.getElementById('variableCostRatio').value) || 0;
+
+        // Cập nhật các dòng hint (gợi ý số tiền phía dưới)
+        document.getElementById('hint-loanAmount').innerText = `Đang nhập: ${formatCurrency(loanAmount)}`;
+        document.getElementById('hint-targetSalary').innerText = `Đang nhập: ${formatCurrency(targetSalary)}. Mặc định 15 triệu/tháng`;
+        document.getElementById('hint-fixedCosts').innerText = `Đang nhập: ${formatCurrency(fixedCosts)}. Gửi xe, bảo hiểm, đường bộ...`;
+
+        // 1. Tính tiền trả ngân hàng hàng tháng (Gốc + Lãi) theo công thức EMI
+        const monthlyRate = (interestRate / 100) / 12;
+        const totalMonths = loanTermYears * 12;
+        let emi = 0;
+
+        if (totalMonths > 0) {
+            if (monthlyRate > 0) {
+                emi = (loanAmount * monthlyRate * Math.pow(1 + monthlyRate, totalMonths)) / 
+                      (Math.pow(1 + monthlyRate, totalMonths) - 1);
+            } else {
+                emi = loanAmount / totalMonths;
+            }
+        }
+
+        // 2. Tính tổng chi phí cố định phải chi mỗi tháng
+        const totalFixed = emi + targetSalary + fixedCosts;
+
+        // 3. Tính doanh thu mục tiêu hoà vốn
+        let targetRev = 0;
+        if (variableCostRatio < 100) {
+            targetRev = totalFixed / (1 - (variableCostRatio / 100));
+        }
+
+        // 4. Tính doanh thu mục tiêu theo ngày
+        const dailyRev = targetRev / 30;
+
+        // Cập nhật kết quả lên màn hình
+        document.getElementById('res-monthlyEMI').innerText = formatCurrency(isNaN(emi) || !isFinite(emi) ? 0 : emi);
+        document.getElementById('res-totalMonthlyFixed').innerText = formatCurrency(isNaN(totalFixed) ? 0 : totalFixed);
+        document.getElementById('res-targetRevenue').innerText = formatCurrency(isNaN(targetRev) || !isFinite(targetRev) ? 0 : targetRev);
+        document.getElementById('res-dailyRevenue').innerText = formatCurrency(isNaN(dailyRev) || !isFinite(dailyRev) ? 0 : dailyRev);
+
+        // Hiển thị cảnh báo nếu tỉ lệ biến đổi >= 100%
+        const warningMsg = document.getElementById('warningMsg');
+        if (variableCostRatio >= 100) {
+            warningMsg.classList.remove('hidden');
+        } else {
+            warningMsg.classList.add('hidden');
+        }
+    }
+
+    // Gắn sự kiện lắng nghe mỗi khi người dùng gõ phím vào các ô input
+    const inputIds = ['loanAmount', 'interestRate', 'loanTermYears', 'targetSalary', 'fixedCosts', 'variableCostRatio'];
+    inputIds.forEach(id => {
+        document.getElementById(id).addEventListener('input', calculate);
+    });
+
+    // Chạy tính toán lần đầu tiên ngay khi tải trang
+    calculate();
+</script>
+
+</body>
+</html>
